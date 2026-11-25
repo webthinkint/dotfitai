@@ -97,8 +97,9 @@ is closed; the commit message records why.
   answers since links began, every part number resolves and a product the answer
   leaves out stays unlinked, but 7 of 64 preview answers that looked a product up
   link nothing, among them answers about that product alone. A malformed link
-  (`dotfit/product/<n>`, no colon) has appeared once: `ProductLinks` does not read
-  it, so the turn log does not count it and the customer sees it broken. A
+  (`dotfit/product/<n>`, no colon) has appeared once: the turn log counts it in
+  `product_links_unresolved`, but the text is never changed, so the customer
+  sees it broken. A
   follow-up that restates a program usually leaves its products unlinked; that is
   accepted, since a rule for it would lengthen the prompt.
 - **Vegan program exclusion (S-091).** One smoke run recommended dotFIT Vitamin

@@ -158,7 +158,8 @@ one it excludes unlinked, since a scan for names cannot tell "take X" from
 "leave out X". The links are read off the finished answer, which is never
 changed; each part number resolves through the alias table to its current
 family, and the result's `products` lists those families with their part
-numbers. A link to no current product is counted in the turn log, not listed.
+numbers. A link to no current product, or one whose target misses the scheme
+(`dotfit/product/<part no>`), is counted in the turn log, not listed.
 
 ## The system prompt
 

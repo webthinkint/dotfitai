@@ -18,8 +18,10 @@ public sealed record ProductRef(string Family, IReadOnlyList<string> PartNos);
 /// or advises against. That is the difference a scan for product names cannot
 /// see: "leave out ThermAccel" names ThermAccel. The links are read off the
 /// finished answer and the text is never changed. Each part number is resolved
-/// through the alias table, so a SKU on the wire is one the catalog attests, and
-/// a link whose number resolves to no current product is counted, not listed.
+/// through the alias table, so a SKU on the wire is one the catalog attests. A
+/// link whose number resolves to no current product, or whose target misses the
+/// scheme (<c>dotfit/product/1369</c>), is counted, not listed: the caller renders
+/// neither as a card.
 /// </summary>
 public static partial class ProductLinks
 {
@@ -28,7 +30,7 @@ public static partial class ProductLinks
 
     /// <summary>
     /// The linked products, in order of first link and one per family, and the
-    /// number of links that resolved to none.
+    /// number of links that resolved to none or missed the scheme.
     /// </summary>
     public static (IReadOnlyList<ProductRef> Products, int Unresolved) In(string answer, AliasTable aliases)
     {
@@ -37,7 +39,8 @@ public static partial class ProductLinks
         int unresolved = 0;
         foreach (Match link in LinkRegex().Matches(answer))
         {
-            if (!int.TryParse(link.Groups["ref"].Value, NumberStyles.None, CultureInfo.InvariantCulture, out int partNo)
+            if (link.Groups["scheme"].Value != Scheme
+                || !int.TryParse(link.Groups["ref"].Value, NumberStyles.None, CultureInfo.InvariantCulture, out int partNo)
                 || aliases.FamilyOfPartNo(partNo) is not { } family)
             {
                 unresolved++;
@@ -50,7 +53,8 @@ public static partial class ProductLinks
         return (products, unresolved);
     }
 
-    // Any target under the scheme, so a malformed one is counted rather than unseen.
-    [GeneratedRegex(@"\]\(dotfit:product/(?<ref>[^)\s]*)\)")]
+    // Any target under the scheme or a near miss of it (no colon, a stray slash),
+    // so a malformed one is counted rather than unseen.
+    [GeneratedRegex(@"\]\((?<scheme>dotfit[:/]*product/)(?<ref>[^)\s]*)\)")]
     private static partial Regex LinkRegex();
 }

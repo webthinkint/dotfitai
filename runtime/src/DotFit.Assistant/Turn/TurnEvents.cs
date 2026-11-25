@@ -109,7 +109,7 @@ public sealed record TurnResult
     /// </summary>
     public IReadOnlyList<ProductRef> Products { get; init; } = [];
 
-    /// <summary>Product links whose part number resolved to no current product.</summary>
+    /// <summary>Product links with no card: a part number that is no current product, or a malformed target.</summary>
     public int UnresolvedProductLinks { get; init; }
 
     /// <summary>

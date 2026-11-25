@@ -88,8 +88,8 @@ public sealed record TurnLog
 
     /// <summary>
     /// The families the answer linked as products it recommends, in order, and
-    /// the links that resolved to no current product: together, whether the
-    /// model writes its product links and gets the part numbers right.
+    /// the links that resolved to no current product or missed the scheme:
+    /// together, whether the model writes its product links and gets them right.
     /// </summary>
     [JsonPropertyName("products")] public IReadOnlyList<string> Products { get; init; } = [];
 
