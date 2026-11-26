@@ -196,6 +196,7 @@
 {"source_file": "2026/Android app problem -being fixed and now.docx", "reasons": ["residual_pii_flag"]}
 {"source_file": "2026/Beta-alanine dosing to avoid tingling -creatine complex parathesis.docx", "reasons": ["residual_pii_flag"]}
 {"source_file": "2026/Cardio for strength training.docx", "reasons": ["audit_sample"]}
+{"source_file": "2026/CollagenComplex, capsule, bovine, no dairy, joint.docx", "reasons": ["residual_pii_flag"]}
 {"source_file": "2026/Complete sweetener answers .docx", "reasons": ["residual_pii_flag"]}
 {"source_file": "2026/Creatine AminoFormula No stacking in basleline SB option,power lift.docx", "reasons": ["residual_pii_flag"]}
 {"source_file": "2026/Creatine dosage recomendaton from website.docx", "reasons": ["low_confidence"]}
@@ -231,10 +232,12 @@
 {"source_file": "2026/Peptides HRT, & GLP FAQs  -all-2026/Peptide status and good info-LA Times.docx", "reasons": ["residual_pii_flag"]}
 {"source_file": "2026/Peptides HRT, & GLP FAQs  -all-2026/TB 500 info.docx", "reasons": ["low_confidence"]}
 {"source_file": "2026/Plant protein,SodiumUseAminoFormula to fortify foods&add protein.docx", "reasons": ["residual_pii_flag"]}
+{"source_file": "2026/PostWorkoutStackPre-PostShake -food p.docx", "reasons": ["residual_pii_flag"]}
 {"source_file": "2026/Protein & SB sweetness, full note, focus groups.docx", "reasons": ["residual_pii_flag"]}
 {"source_file": "2026/Protein, kidneys, aminos baseline with doc approval.docx", "reasons": ["residual_pii_flag", "low_confidence"]}
 {"source_file": "2026/Protein-muscle full effect total-.18-.25.docx", "reasons": ["residual_pii_flag"]}
 {"source_file": "2026/Reverse dieting.docx", "reasons": ["residual_pii_flag"]}
+{"source_file": "2026/Shipping foreign US territorries .docx", "reasons": ["audit_sample"]}
 {"source_file": "2026/Sleep aid dosing - and TV.docx", "reasons": ["residual_pii_flag"]}
 {"source_file": "2026/Sucralose, sweeteners, full note, creatine, Q&A, etc.docx", "reasons": ["residual_pii_flag"]}
 {"source_file": "2026/SweetToothLateNightEatSB-use, BB tricksSuppWLLS&TA,GLP note .docx", "reasons": ["residual_pii_flag"]}
