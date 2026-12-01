@@ -456,6 +456,8 @@ EXCLUDED_DOCUMENTS = {
     "bac1484c84fd7901": "a stimulant cleared for a stimulant-sensitive person",
     "2ea5bc820c2df481": "internal business note, and a banned-substance assurance to athletes",
     "41e5e482e29b5adf": "a one-off reply to one sender, not written for reuse",
+    "8590c79538232035": "the assistant's own answer sent on, with its source numbers",
+    "e89e972d9d1dbe09": "the assistant's own answer sent on, with its source numbers",
 }
 
 # Owner redactions for a personal detail in prose that no pattern reaches (a town,
