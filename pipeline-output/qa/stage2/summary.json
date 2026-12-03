@@ -16,16 +16,16 @@
   "expert_note": 192,
   "qa_email": 728
  },
- "n_review_queue": 258,
+ "n_review_queue": 259,
  "review_reasons": {
   "answer_outside_expert": 2,
   "audit_sample": 41,
   "containment_fail": 1,
-  "low_confidence": 25,
+  "low_confidence": 26,
   "low_coverage": 4,
-  "residual_pii_flag": 204
+  "residual_pii_flag": 205
  },
- "with_products": 630,
+ "with_products": 631,
  "with_currency_cues": 286,
  "products_indexed": [
   1000,
@@ -196,6 +196,7 @@
   "FatRelease": 1,
   "Glutamine": 1,
   "High Protein Bar": 1,
+  "Island Punch Caffeine": 1,
   "JSC": 1,
   "JSC+": 1,
   "Joint": 1,
@@ -217,6 +218,7 @@
   "N07RAGE": 1,
   "NEXGEN": 1,
   "NO7 Rage3": 1,
+  "OLIPOP": 1,
   "Oh!mino": 1,
   "Omega-3 supplements": 1,
   "Omega-3s": 1,
@@ -234,6 +236,7 @@
   "Pre/Post workout protein blend": 1,
   "Probiotic": 1,
   "Raspberry Lemonade Creatine": 1,
+  "Santa Cruz Paleo Pineapple Caffeine": 1,
   "Super Ant": 1,
   "Super Blend": 1,
   "Super Omega-3 fish oil": 1,
