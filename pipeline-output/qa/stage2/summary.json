@@ -11,21 +11,21 @@
   "include": null,
   "limit": null
  },
- "n_documents": 920,
+ "n_documents": 923,
  "by_doc_type": {
-  "expert_note": 192,
-  "qa_email": 728
+  "expert_note": 194,
+  "qa_email": 729
  },
- "n_review_queue": 259,
+ "n_review_queue": 260,
  "review_reasons": {
   "answer_outside_expert": 2,
   "audit_sample": 41,
   "containment_fail": 1,
   "low_confidence": 26,
   "low_coverage": 4,
-  "residual_pii_flag": 205
+  "residual_pii_flag": 206
  },
- "with_products": 631,
+ "with_products": 634,
  "with_currency_cues": 286,
  "products_indexed": [
   1000,
@@ -82,7 +82,7 @@
   8016
  ],
  "unresolved_mentions": {
-  "MVM": 135,
+  "MVM": 136,
   "Kids": 132,
   "VeganMV": 76,
   "1-Vegan": 47,
@@ -96,8 +96,8 @@
   "Recover & Build": 12,
   "SuperOmega": 11,
   "Kids MV": 10,
+  "Vitamin D": 10,
   "CR": 9,
-  "Vitamin D": 9,
   "CM": 8,
   "Lean Pack 90": 8,
   "V-D": 8,
@@ -159,6 +159,7 @@
   "AG1": 1,
   "AciveMV": 1,
   "Active Formula": 1,
+  "Active/d": 1,
   "Advanced Brain": 1,
   "Advanced Brain Health™ Formula": 1,
   "All in 1 Super Blend": 1,
@@ -196,7 +197,6 @@
   "FatRelease": 1,
   "Glutamine": 1,
   "High Protein Bar": 1,
-  "Island Punch Caffeine": 1,
   "JSC": 1,
   "JSC+": 1,
   "Joint": 1,
@@ -218,7 +218,6 @@
   "N07RAGE": 1,
   "NEXGEN": 1,
   "NO7 Rage3": 1,
-  "OLIPOP": 1,
   "Oh!mino": 1,
   "Omega-3 supplements": 1,
   "Omega-3s": 1,
@@ -236,7 +235,6 @@
   "Pre/Post workout protein blend": 1,
   "Probiotic": 1,
   "Raspberry Lemonade Creatine": 1,
-  "Santa Cruz Paleo Pineapple Caffeine": 1,
   "Super Ant": 1,
   "Super Blend": 1,
   "Super Omega-3 fish oil": 1,
@@ -291,8 +289,8 @@
   "weight loss 90 3 pack": 1
  },
  "llm": {
-  "n_llm_calls": 0,
-  "n_cache_hits": 920,
+  "n_llm_calls": 1,
+  "n_cache_hits": 922,
   "n_fallback": 0,
   "n_llm_errors": 0,
   "deployment": "claude-haiku-5-5",
