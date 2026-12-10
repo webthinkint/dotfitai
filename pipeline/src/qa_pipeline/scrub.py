@@ -458,6 +458,7 @@ EXCLUDED_DOCUMENTS = {
     "41e5e482e29b5adf": "a one-off reply to one sender, not written for reuse",
     "8590c79538232035": "the assistant's own answer sent on, with its source numbers",
     "e89e972d9d1dbe09": "the assistant's own answer sent on, with its source numbers",
+    "a1b89a19295644a9": "pasted AI research addressed to the company, with labelling advice",
 }
 
 # Owner redactions for a personal detail in prose that no pattern reaches (a town,
