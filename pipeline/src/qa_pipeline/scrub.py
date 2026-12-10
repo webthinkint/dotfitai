@@ -326,7 +326,6 @@ EXCLUDED_DOCUMENTS = {
     "3b9cb9e97b88438c": "pasted AI chat, not an expert answer",
     "5a000b251066fde0": "pasted AI chat, not an expert answer",
     "6c24b9d399148677": "pasted AI chat, not an expert answer",
-    "7869afdba6f6e1a2": "pasted AI chat, not an expert answer",
     "7c99aeb439c75491": "pasted AI chat, not an expert answer",
     "7e5b985fc04c12dd": "pasted AI chat, not an expert answer",
     "8639e4c4e79e35ee": "pasted AI chat, not an expert answer",
@@ -410,7 +409,6 @@ EXCLUDED_DOCUMENTS = {
     "8abf1d179e1359a1": "calls signs of a changed product normal",
     "fb062073937878e8": "calls whey isolate safe for a milk-protein allergy",
     "e7e7472c936ca63c": "a missing word reverses a certification claim, out until the source is fixed",
-    "815e149c0e0f7066": "pasted AI chat, not an expert answer",
     "07d6b845ac585967": "a dotFIT product framed as treating a condition",
     "198fa77322e10238": "a dotFIT product framed as treating a condition",
     "377e877544d78c8f": "a dotFIT product framed as treating a condition",
@@ -501,6 +499,11 @@ REDACTED_SPANS: dict[str, tuple[tuple[int, str, str], ...]] = {
     ),
     "f7cc89d3b10fba5b": (
         (5, "74825b5db16192b0", "[DETAIL]"),
+    ),
+    "815e149c0e0f7066": (
+        (5, "2635dbd75f931dde", "[NAME]"),
+        (3, "2ae9429087004a74", "[NAME]"),
+        (2, "38318c00d873bcdb", "[DETAIL]"),
     ),
 }
 # [DETAIL] is not in the Stage 2 prompt's list of placeholders to preserve: adding
