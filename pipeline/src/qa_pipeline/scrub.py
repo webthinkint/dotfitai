@@ -457,6 +457,10 @@ EXCLUDED_DOCUMENTS = {
     "8590c79538232035": "the assistant's own answer sent on, with its source numbers",
     "e89e972d9d1dbe09": "the assistant's own answer sent on, with its source numbers",
     "a1b89a19295644a9": "pasted AI research addressed to the company, with labelling advice",
+    "9f3e88a6cd5be400": "internal onboarding note for a trainer, with sales targets",
+    "3392fb01d8235de0": "the assistant's own answer sent on, with its source numbers",
+    "366e206b998e8f31": "AI news roundup with notes to the company on its own materials",
+    "e2deca84d7a87f22": "AI news roundup with notes to the company on its own materials",
 }
 
 # Owner redactions for a personal detail in prose that no pattern reaches (a town,
