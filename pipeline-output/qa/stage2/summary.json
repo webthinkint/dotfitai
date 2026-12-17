@@ -11,21 +11,21 @@
   "include": null,
   "limit": null
  },
- "n_documents": 923,
+ "n_documents": 922,
  "by_doc_type": {
-  "expert_note": 194,
+  "expert_note": 193,
   "qa_email": 729
  },
- "n_review_queue": 260,
+ "n_review_queue": 259,
  "review_reasons": {
   "answer_outside_expert": 2,
   "audit_sample": 41,
   "containment_fail": 1,
-  "low_confidence": 26,
+  "low_confidence": 25,
   "low_coverage": 4,
-  "residual_pii_flag": 206
+  "residual_pii_flag": 205
  },
- "with_products": 634,
+ "with_products": 633,
  "with_currency_cues": 286,
  "products_indexed": [
   1000,
@@ -96,8 +96,8 @@
   "Recover & Build": 12,
   "SuperOmega": 11,
   "Kids MV": 10,
-  "Vitamin D": 10,
   "CR": 9,
+  "Vitamin D": 9,
   "CM": 8,
   "Lean Pack 90": 8,
   "V-D": 8,
@@ -174,7 +174,6 @@
   "Ancient Grains Multi Collagen Protein": 1,
   "Apple Crisp": 1,
   "Athletic Greens": 1,
-  "BPC-157": 1,
   "BioCell Collagen": 1,
   "Calcium": 1,
   "Cortexi": 1,
@@ -242,7 +241,6 @@
   "SuperCal": 1,
   "SuperOmega-3 Fish Oils": 1,
   "Superblend All-n-1": 1,
-  "TB-500": 1,
   "Transparent Labs Creatine HMB": 1,
   "UPB": 1,
   "Ultimate Forza": 1,
@@ -289,7 +287,7 @@
   "weight loss 90 3 pack": 1
  },
  "llm": {
-  "n_llm_calls": 1,
+  "n_llm_calls": 0,
   "n_cache_hits": 922,
   "n_fallback": 0,
   "n_llm_errors": 0,

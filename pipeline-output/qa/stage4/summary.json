@@ -11,13 +11,13 @@
   "include": null,
   "limit": null
  },
- "n_documents": 923,
+ "n_documents": 922,
  "by_stage4_status": {
-  "current": 812,
+  "current": 811,
   "superseded_currency": 103,
   "superseded_dup": 8
  },
- "n_current": 812,
+ "n_current": 811,
  "by_currency_judgment": {
   "dependent": 101,
   "independent": 9,

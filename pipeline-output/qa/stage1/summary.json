@@ -1,8 +1,8 @@
 {
  "pipeline_version": "0.1.0",
- "n_documents": 923,
+ "n_documents": 922,
  "n_excluded": {
-  "no_expert_answer": 6,
+  "no_expert_answer": 7,
   "empty_document": 5
  },
  "excluded_files": [
@@ -49,17 +49,21 @@
   {
    "source_file": "2026/Beef calories - 100gm.docx",
    "reason": "empty_document"
+  },
+  {
+   "source_file": "2026/Peptide question about use and legal -slides from lecture.docx",
+   "reason": "no_expert_answer"
   }
  ],
  "by_doc_type": {
   "qa_email": 729,
-  "expert_note": 194
+  "expert_note": 193
  },
  "by_year": {
   "2023": 324,
   "2024": 284,
   "2025": 80,
-  "2026": 235
+  "2026": 234
  },
  "n_review_queue": 2,
  "with_question_extracted": 669,
