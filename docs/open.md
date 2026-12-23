@@ -9,23 +9,33 @@ is closed; the commit message records why.
   weekly report's rule, 9 may show the flagged text in what is served; all 9 have
   been read and are public names (study and article authors, quoted experts, a
   journalist). The rest have it only in committed files, the Stage 0 and Stage 1
-  text and `source_file` paths: not served, but in git, which is the question in the
-  next item. Every live record has had one read for a private person's details,
-  and a detail found later is redacted in `REDACTED_SPANS` or its record ruled out.
+  text and `source_file` paths: not served, but in git, whose history also keeps
+  what was there before each ruling. That is accepted while only the project's two
+  developers can read the repository; decide again before anyone else gets access.
+  Every live record has had one read for a private person's details, and a detail
+  found later is redacted in `REDACTED_SPANS` or its record ruled out.
   In new records, a person reads the flagged ones each week; a name the model never
   noticed goes unread until then and can reach customers.
-- **Real customer text in git history.** Comments and a test fixture quoted a
-  customer's name and a street fragment from the corpus; the files are clean
-  now, but the history still holds them. Committed pipeline output is the same:
-  the Stage 0 and Stage 1 text of every excluded record, and every span redacted
-  since, stays in the commits before the ruling. Decide whether that is acceptable
-  for who can read the repository, or rewrite it.
-- **The debug transcript is on in the preview unit**
-  (`DOTFIT_ASSISTANT_DEBUG_TRANSCRIPT=1` in `runtime/deploy/dotfit-service.service`)
-  and must be removed before public traffic.
+- **Live is not running yet.** The release script and the unit are ready
+  (`runtime/README.md`, "Live"). Left on this side: the account,
+  `/etc/dotfit/live.env`, live's own model deployment, and the first tag and
+  release. Left on the website: the live address and secret, the usage limits, the
+  off switch and the disclaimer popup (`docs/website-integration.md`).
 
 ## Latency and cost
 
+- **Test Claude Sonnet 5.6 at low and medium effort.** The assistant runs
+  `claude-sonnet-5-5` at `high`. Sonnet 5.6 (released 2026-12-21, same prices,
+  offered on Microsoft Foundry) may hold the quality at a lower effort and answer
+  sooner. Deploy it beside the current model, point dev at it with
+  `AZURE_OPENAI_CHAT_DEPLOYMENT` and `DOTFIT_ASSISTANT_EFFORT`, and read the whole
+  smoke set at each effort against a fresh run of the current setup: the answers,
+  the time to first text and the cost. Check three things in particular. It can
+  decline more biology questions than 5.5, and the loop does not read the stop
+  reason, so a declined reply would end as the empty-answer message or a cut-off
+  answer. By default it rejects a round trip whose earlier messages changed, so
+  turns with several lookups must complete. And an answer written after a lookup
+  may still arrive in one burst (below).
 - **First-token latency misses the targets**: under 1.5 s with no tool call,
   under 4 s with one search, under 8 s with two or three, measured to first
   delta. The 2026-09-30 smoke run: no-tool turns 0.6–2.1 s, one or two
