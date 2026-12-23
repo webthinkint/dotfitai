@@ -1,4 +1,5 @@
-# dotfit-service — systemd *user* unit for the preview VM.
+# dotfit-service — systemd *user* unit for the dev service, which devtest.dotfit.com
+# calls. Live is dotfit-live.service.
 #
 # install-user-service.sh installs this file into ~/.config/systemd/user/ with
 # the paths below substituted for the actual repo/home, so it is safe to commit
@@ -18,12 +19,11 @@ WorkingDirectory=/home/kovach/dotfitai
 ExecStart=/home/kovach/.local/share/dotfit/service/dotfit-service
 # Internal-network bind.
 Environment=ASPNETCORE_URLS=http://0.0.0.0:5299
-# Debug transcript logging, preview only: the service writes one
+# Debug transcript logging, dev only: the service writes one
 # dotfit.transcript line per request — question, tool calls, full answer —
 # because with nothing gated the text-free turn log cannot say what a bad turn
 # actually said.
-# Remove this line before public customer traffic: off is the default, and the
-# boot line + /healthz say the state either way.
+# Live's unit forces it off; the boot line + /healthz say the state either way.
 Environment=DOTFIT_ASSISTANT_DEBUG_TRANSCRIPT=1
 Restart=on-failure
 RestartSec=2

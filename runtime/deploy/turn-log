@@ -37,6 +37,8 @@ Options:
     --transcripts   show the debug transcript log instead of the turns
     --utc           timestamps in UTC rather than local time
     --unit NAME     unit to read (default dotfit-service.service)
+    --live          read the live service instead: a system unit with its own
+                    journal, so it goes through sudo
 
 Anything after the options is passed to journalctl verbatim, so the usual
 selections work: `turn-log -n 50` (last 50 turns), `turn-log --since
@@ -56,6 +58,8 @@ import sys
 from datetime import datetime
 
 DEFAULT_UNIT = "dotfit-service.service"
+# LogNamespace= in dotfit-live.service.
+LIVE_JOURNAL = ["sudo", "journalctl", "--namespace=dotfit-live", "-u", "dotfit-live.service"]
 TURN_TAG = "dotfit.turn"
 TRANSCRIPT_TAG = "dotfit.transcript"
 
@@ -197,6 +201,8 @@ def main():
     parser.add_argument("--unit", default=os.environ.get(
         "DOTFIT_TURN_UNIT", DEFAULT_UNIT),
                         help=f"unit to read (default {DEFAULT_UNIT})")
+    parser.add_argument("--live", action="store_true",
+                        help="read the live service's journal (asks for sudo)")
     args, passthrough = parser.parse_known_args()
 
     # A user unit is only addressable with a runtime dir; ssh logins have it,
@@ -208,8 +214,8 @@ def main():
     # journalctl does the line filtering, so -n N counts *matching* lines; the
     # tag is still verified per record below, so spacing changes on the wire
     # cannot let a host line through as a turn.
-    cmd = ["journalctl", "--user", "-u", args.unit, "-o", "cat", "--no-pager",
-           "--grep", f'"{tag}"']
+    source = LIVE_JOURNAL if args.live else ["journalctl", "--user", "-u", args.unit]
+    cmd = [*source, "-o", "cat", "--no-pager", "--grep", f'"{tag}"']
     if args.follow:
         cmd.append("-f")
     cmd += passthrough

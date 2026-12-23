@@ -28,8 +28,9 @@ A broken edit — an include that does not resolve, a missing file, a registry
 entry that names an unknown source — fails `prompt`, fails the tests, and stops
 the service from starting. It never reaches a customer half-applied.
 
-On the preview server, an edit takes effect after `git pull` and a restart of
-`dotfit-service`. Every turn logs the prompt version it ran on.
+On dev, an edit takes effect after `git pull` and a restart of `dotfit-service`.
+Customers get it with the next live release (`runtime/README.md`, "Live"). Every turn
+logs the prompt version it ran on.
 
 ## Editing from Google Docs
 

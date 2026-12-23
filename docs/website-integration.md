@@ -13,6 +13,23 @@ streams live; nothing is held back, checked after the fact, or retracted.
 
 ---
 
+## Environments
+
+| | Dev | Live |
+|---|---|---|
+| Called by | devtest.dotfit.com | www.dotfit.com |
+| Address | `http://192.168.1.64:5299` | `http://192.168.1.64:5300` |
+| Shared secret | its own | its own |
+| Runs | the latest work, which can change or restart at any time | tagged releases |
+| Our log of questions and answers | on, for debugging | off |
+
+This document describes dev. Live follows it from its next release, so build against
+dev first and we release before you do. Both are set to 5,000 characters a question
+and a 180-second ceiling, above the defaults quoted below; `/healthz` reports the
+values in force.
+
+---
+
 ## Endpoints
 
 ### `GET /healthz`
@@ -443,7 +460,7 @@ assistant *did*: how many tool calls, which tools, the search queries it chose,
 which of dotFIT's guidance documents it read and their versions, how many
 sources it retrieved and cited, which authority tiers those were, which product
 families came up, the prompt it ran on, the timings, and the outcome. Keyed by
-`request_id`.
+`request_id`. Live's log is kept for 30 days.
 
 It holds **no question text and no answer text**, by construction — there is no
 field to put them in. The one text-bearing field is the assistant's own search
@@ -457,9 +474,25 @@ in them, never anything a customer typed.** Both are capped at 64 characters.
 A request rejected with `400` or `401` never reaches the assistant and produces
 no log line; you see it synchronously as a status code.
 
-**Rate.** One trusted caller, so no rate limiting. Every request costs at least
-one model call and often several; a retry loop on failure is an expensive
-mistake.
+**Usage limits are yours.** The service sees one caller, your server, and knows
+nothing about users, so it limits nothing. Every request costs at least one model
+call and often several; a retry loop on failure is an expensive mistake. On the live
+site any visitor can ask, so before launch add:
+
+- a limit per account for signed-in customers;
+- a limit per session **and** per IP address for guests, since a new session is free
+  to start;
+- a daily cap for the whole site, which stops new questions when it is reached.
+
+**An off switch.** Keep a setting that hides the assistant without a site release,
+and hide it while `/healthz` does not answer. A live release restarts the service, so
+expect it to be away for a few seconds, and up to about 30 when an answer is still
+streaming.
+
+**Deleting a chat.** When a customer deletes their history, what was said is gone once
+you delete it: on live we hold no question and no answer. Our turn log still has the
+search queries the assistant wrote for that chat, under its `request_id`, until they
+are 30 days old. Word what you tell customers about deletion to allow for that.
 
 ---
 

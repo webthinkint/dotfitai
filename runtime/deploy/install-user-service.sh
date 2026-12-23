@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # runtime/deploy/install-user-service.sh — install dotfit-service as a systemd
-# *user* service on a Linux VM (the preview deployment).
+# *user* service: the dev deployment. Live is release-live.sh.
 #
 # Idempotent: re-running it is the redeploy procedure — publish the current
 # build, rewrite the unit, restart in place, smoke the health check.
@@ -13,11 +13,9 @@
 #   4. install the turn-log viewer as ~/.local/bin/dotfit-turn-log
 #   5. enable linger (survives logout), enable --now, wait for /healthz
 #
-# Deployment shape this encodes — a preview, deliberately not production:
-# trusted internal network, port 5299 not exposed externally, one trusted
-# server-side caller (the website backend) on the shared secret, no TLS proxy.
-# Anything public-facing needs the front layer runtime/README.md describes
-# before DOTFIT_SERVICE_AUTH=none is even a question.
+# Deployment shape this encodes: trusted internal network, port 5299 not exposed
+# externally, one trusted server-side caller (the dev website's backend) on the
+# shared secret, no TLS proxy.
 
 set -euo pipefail
 

@@ -197,19 +197,22 @@ Nothing gates. What holds the line is three things together:
 
 `dotfit-service` exposes `POST /ask` (SSE) and `GET /healthz`; the contract is
 in `docs/website-integration.md`. Auth is a shared secret and fails closed. It
-has one trusted server-side caller, so there is no CORS and no rate limiting.
+has one trusted server-side caller, so there is no CORS and no rate limiting: the
+website limits its own visitors. Dev and live are two copies on one VM and one index;
+live runs tagged releases under its own account (`runtime/README.md`, "Deploying").
 
 **The turn log** is one `dotfit.turn` JSON line per accepted request, on every
 terminal path including abandoned ones, with no off switch: outcome, tool
 calls per tool, the search queries the model chose, budget stops, sources and
 citations, cited authority tiers, product families, the references read and
 their versions, the prompt variant and version, timings, tokens and cost. **It has no field for question or
-answer text.** The search queries are model text, the one text-bearing field.
+answer text.** The search queries are model text, the one text-bearing field, and
+can be close to what a customer asked, so live's log is kept 30 days.
 
 **The debug transcript** (`dotfit.transcript`, off unless
-`DOTFIT_ASSISTANT_DEBUG_TRANSCRIPT=1`) holds the words, for preview debugging,
-and must be off before public customer traffic. When on it is loud: the service
-says so at startup and `/healthz` reports it.
+`DOTFIT_ASSISTANT_DEBUG_TRANSCRIPT=1`) holds the words, for debugging on dev. Live's
+unit forces it off. When on it is loud: the service says so at startup and `/healthz`
+reports it.
 
 **Cost** is priced, not invoiced: observed counts (chat tokens with the cached
 subset, embedding calls and tokens, index queries) priced against the
