@@ -524,7 +524,7 @@ def publish(*, allow_retires: bool) -> None:
         raise RuntimeError(f"{len(changes.retired)} answers would leave search, "
                            f"over the limit of {MAX_RETIRED}")
     if changes.any():
-        _pipeline("index", "--quiet", "--fail-on-error")
+        _pipeline("index", "--live", "--quiet", "--fail-on-error")
     _git("add", "pipeline-output")
     if not _git("status", "--porcelain", "--", "pipeline-output"):
         send_mail("dotFIT Q&A weekly: nothing to publish",

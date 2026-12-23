@@ -100,7 +100,10 @@ always quote paths.
   records over the embedding cap split at paragraph boundaries, never truncated.
   Superseded documents are pruned from the service, not just skipped.
   `--no-embed` shapes only, `--no-upload` skips AI Search, `--reset` drops and
-  recreates the index (waiting out the asynchronous delete).
+  recreates the index (waiting out the asynchronous delete). The default index,
+  `kb-main-v2`, is the one customers search, so changing it takes `--live`, and
+  `--reset` is refused on it. Try a change with `--index-name kb-test` and point dev
+  at it (`runtime/README.md`, "Dev").
 
 ## Rules the pipeline keeps
 
@@ -146,7 +149,8 @@ run would publish is always the working tree against HEAD.
   does not belong in the corpus at all joins `EXCLUDED_DOCUMENTS`; a personal
   detail in prose, in a record that otherwise belongs, joins `REDACTED_SPANS`.
 - **Thursday 12:00**: take master, rerun the stages from cache with no fetch,
-  index, commit and push. A model error stops the run, since Stage 4 treats a
+  index, commit and push. The index is the one customers search, so this reaches them
+  at once. A model error stops the run, since Stage 4 treats a
   failed judgment as superseded. So do more than 20 answers leaving search
   (`--allow-retires` overrides it). Failures are mailed.
 - **To skip a week**, `touch` `pipeline-output/qa/runs/skip-thursday`; the run
@@ -164,8 +168,10 @@ prompt change misses the cache for the whole corpus, so it is a separate run.
 A new export arrives whenever an update is known. Run, in order: `products_diff.py`
 (old against new — the claims report for the owner), `aliases`, `stage2`
 (cached; product tags re-resolve), `stage4`, `scripts/video_scripts_docx_md.py`
-(the facts and labels come from the export), `index` (embed, upload, prune), and
-`scripts/search_ping.py`. A new flavor of an existing family joins it in
+(the facts and labels come from the export), `index --live` (embed, upload, prune), and
+`scripts/search_ping.py`. The alias table reaches live only with a release, so release
+the same day (`runtime/README.md`, "Live"); until then live answers from the new copy
+with the old product names and links. A new flavor of an existing family joins it in
 `CURATED_FAMILIES` in `alias.py`.
 
 ## The product summaries deck

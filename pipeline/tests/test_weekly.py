@@ -8,6 +8,8 @@ from pathlib import Path
 
 import pytest
 
+from qa_pipeline import weekly
+from qa_pipeline.cli import build_parser, live_index_refusal
 from qa_pipeline.weekly import (
     CONTENT_HASH_BLOCK, MAX_RETIRED, Changes, RemoteFile, alerts, content_hash,
     diff_records, pii_flag_is_unserved, plan_fetch, render_report, safe_rel,
@@ -152,3 +154,13 @@ def test_files_with_no_record_are_named_in_the_report_and_only_counted_in_mail(
     mail = "\n".join(summary_lines(Changes(), {}, fetched))
     assert "New files with no record: 1" in mail
     assert "unreadable" not in mail
+
+
+def test_the_publish_may_write_the_live_index(monkeypatch: pytest.MonkeyPatch) -> None:
+    runs: list[tuple[str, ...]] = []
+    monkeypatch.setattr(weekly, "current_changes", lambda: Changes(new=[record("a")]))
+    monkeypatch.setattr(weekly, "_pipeline", lambda *args: runs.append(args))
+    monkeypatch.setattr(weekly, "_git", lambda *args: "")
+    monkeypatch.setattr(weekly, "send_mail", lambda *args: None)
+    weekly.publish(allow_retires=False)
+    assert [live_index_refusal(build_parser().parse_args(run)) for run in runs] == [None]

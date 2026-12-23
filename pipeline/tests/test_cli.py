@@ -8,7 +8,8 @@ import json
 import pytest
 
 from qa_pipeline.cli import (
-    _errors_path, _prune_orphans, _read_stage0_errors, cmd_stage1, drop_excluded,
+    _errors_path, _prune_orphans, _read_stage0_errors, build_parser, cmd_index,
+    cmd_stage1, drop_excluded, live_index_refusal,
 )
 from qa_pipeline.io_utils import doc_id
 
@@ -128,3 +129,24 @@ class TestDropExcluded:
     def test_a_filtered_run_cannot_prove_a_ruling_stale(self, tmp_path):
         ruling = {doc_id("2026/gone.docx"): "synthetic reason"}
         assert drop_excluded([], tmp_path, whole_corpus=False, excluded=ruling) == []
+
+
+@pytest.mark.parametrize("flags, refused", [
+    ([], True),
+    (["--limit", "5"], True),
+    (["--live"], False),
+    (["--live", "--reset"], True),
+    (["--index-name", "kb-test", "--reset"], False),
+    (["--no-upload"], False),
+    (["--no-embed"], False),
+])
+def test_only_an_explicit_run_changes_the_live_index(flags, refused):
+    args = build_parser().parse_args(["index", *flags])
+    assert (live_index_refusal(args) is not None) is refused
+
+
+def test_a_refused_index_run_stops_before_any_work(tmp_path, capsys):
+    # The missing input is the backstop: without the refusal, this run stops there.
+    args = build_parser().parse_args(["index", "--chunks", str(tmp_path / "none")])
+    assert cmd_index(args) == 2
+    assert "--live" in capsys.readouterr().err

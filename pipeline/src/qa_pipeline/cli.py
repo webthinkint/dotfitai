@@ -794,7 +794,28 @@ def cmd_podcast(args: argparse.Namespace) -> int:
     return 1 if errors and args.fail_on_error else 0
 
 
+def live_index_refusal(args: argparse.Namespace) -> str | None:
+    """Why this ``index`` run may not write the index customers search, or None.
+
+    ``INDEX_NAME`` is the default so the weekly publish and the runtime agree on
+    it, which would otherwise make a bare ``index`` on a feature branch a change to
+    live answers.
+    """
+    if args.no_embed or args.no_upload or args.index_name != INDEX_NAME:
+        return None
+    if args.reset:
+        return (f"--reset would leave customers without search while {INDEX_NAME} "
+                "is rebuilt; build the new one under another --index-name")
+    if not args.live:
+        return (f"{INDEX_NAME} is the index customers search; pass --live to update "
+                "it, or --index-name to build another")
+    return None
+
+
 def cmd_index(args: argparse.Namespace) -> int:
+    if refusal := live_index_refusal(args):
+        print(f"error: {refusal}", file=sys.stderr)
+        return 2
     chunks_path = Path(args.chunks).resolve()
     products_path = Path(args.products).resolve()
     menus_path = Path(args.menus).resolve()
@@ -1133,7 +1154,10 @@ def build_parser() -> argparse.ArgumentParser:
     ix.add_argument("--out", default="pipeline-output/index",
                     help="output dir (default: pipeline-output/index)")
     ix.add_argument("--index-name", default=INDEX_NAME,
-                    help=f"AI Search index name (default: {INDEX_NAME})")
+                    help=f"AI Search index name (default: {INDEX_NAME}, the one "
+                         "customers search)")
+    ix.add_argument("--live", action="store_true",
+                    help=f"allow the upload to change {INDEX_NAME}")
     ix.add_argument("--limit", type=int, default=None,
                     help="embed/upload only the first N documents, id order "
                          "(documents.jsonl still covers everything)")
@@ -1142,7 +1166,8 @@ def build_parser() -> argparse.ArgumentParser:
     ix.add_argument("--no-upload", action="store_true",
                     help="embed (cached) but skip AI Search upload (dry-run)")
     ix.add_argument("--reset", action="store_true",
-                    help="drop + recreate the index before upload")
+                    help=f"drop + recreate the index before upload (never "
+                         f"{INDEX_NAME})")
     ix.add_argument("--no-prune", action="store_true",
                     help="keep index documents that are no longer in "
                          "documents.jsonl (default: delete them so the "
