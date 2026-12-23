@@ -129,7 +129,8 @@ runtime/deploy/release-live.sh live-2027-01-05
 It tests and builds what the tag holds, installs it under `/opt/dotfit/releases`,
 switches to it, and goes back to the previous release if the new one does not answer.
 To roll back later, release the earlier tag: it is still installed, so this only
-switches. Never move a tag. A release restarts the service: answers in progress get up
+switches. Never move a tag. Each run also refreshes your `dotfit-turn-log` from this
+checkout. A release restarts the service: answers in progress get up
 to 30 seconds to finish and new questions fail until it is back, so pick a quiet time.
 
 ```bash

@@ -45,7 +45,8 @@ selections work: `turn-log -n 50` (last 50 turns), `turn-log --since
 "1 hour ago"`, `turn-log -b`, `turn-log --transcripts -n 5`. Requires a
 journalctl with PCRE2 support for --grep (systemd ≥ 236).
 
-install-user-service.sh installs this as ~/.local/bin/dotfit-turn-log.
+install-user-service.sh and release-live.sh install this as
+~/.local/bin/dotfit-turn-log.
 Stdlib only — no jq, no uv — because it runs on the preview VM, not in the
 pipeline's environment.
 """

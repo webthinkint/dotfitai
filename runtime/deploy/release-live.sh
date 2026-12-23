@@ -6,6 +6,9 @@
 #   3. point /opt/dotfit/current at it, restart dotfit-live, wait for /healthz, and go
 #      back to the previous release if it does not answer
 #
+# Before the switch it also refreshes ~/.local/bin/dotfit-turn-log from this checkout,
+# not from the tag, so a rollback never brings back an older viewer.
+#
 # A tag that is already installed skips to step 3, so releasing the previous tag is
 # the rollback. Run it as yourself: it asks for sudo, and only the install and the
 # switch use it. The account and /etc/dotfit/live.env are set up once, by hand:
@@ -80,6 +83,12 @@ else
     sudo mv -T "$RELEASE.partial" "$RELEASE"
     echo "installed $RELEASE"
 fi
+
+# --- the turn-log command on PATH ---------------------------------------------
+# Before the switch, so a failure here leaves live untouched.
+mkdir -p "$HOME/.local/bin"
+install -m 0755 "$SCRIPT_DIR/turn-log" "$HOME/.local/bin/dotfit-turn-log"
+echo "installed ~/.local/bin/dotfit-turn-log"
 
 # --- 3. switch ----------------------------------------------------------------
 switch_to() {
