@@ -115,7 +115,10 @@ effort; unset leaves the deployment's default.
   so the turn ends in prose. A hard ceiling (twice the research budget, at most
   110 s) stops everything, below the service's 120 s request timeout.
 - **Failure** yields an error event, a templated handoff (never a model call),
-  and a result carrying whatever was already streamed plus the handoff.
+  and a result carrying whatever was already streamed plus the handoff. An
+  answer the model declined (`refusal`) or that reached the output limit
+  (`truncated`) is a failure too: the stream closes normally, so the loop reads
+  the finish reason, and each has its own handoff text.
 
 ## Tools
 

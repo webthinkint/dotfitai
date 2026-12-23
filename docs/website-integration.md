@@ -131,7 +131,7 @@ relies on it being there.
 | `source` | `{n, source_type, authority, title, citation_url, locator, quotable, part_nos}` | A numbered source, emitted when it is assigned its number and before any delta cites it. A customer Q&A source's `title` and `locator` can carry placeholders such as `[NAME]`. |
 | `delta` | `{text}` | A fragment of answer text, live. Concatenate in arrival order. |
 | `result` | see below | Final, assembled. **Always last**, including after an `error`. |
-| `error` | `{request_id, kind, message}` | The turn failed. Followed by `delta`s carrying a handoff message, then `result`. |
+| `error` | `{request_id, kind, message}` | The turn failed, was declined or was cut short. Followed by a `delta` carrying a handoff message, then `result`. |
 
 ### `stage`, and a UI decision for you
 
@@ -292,8 +292,14 @@ of `fetch`/`get_product` calls. Those are operator diagnostics.
 
 1. **Answered** — the normal case. Text, usually citations, sometimes neither.
 2. **Errored** — an `error` event arrived. The customer has already been given a
-   handoff message to read. Log `kind`, treat the turn as failed, **do not
-   retry**.
+   handoff message to read. Store `kind` on the turn, treat the turn as failed,
+   **do not retry**. The response is still a `200`, so alert on the event, not
+   on the status code. Two kinds are not faults, so count them rather than alert:
+
+   | `kind` | Meaning | In later requests |
+   |---|---|---|
+   | `refusal` | The model declined the question, sometimes partway through the answer. | **Leave this question and its answer out of `history`** |
+   | `truncated` | The answer reached its length limit and is incomplete. | Send it as usual |
 
 Shapes that are ordinary answers, not separate outcomes:
 
@@ -391,7 +397,8 @@ stores nothing between requests.
 | `role` | `user` or `assistant`, case-insensitive. Anything else is a `400` — we reject rather than skip, because a transcript with a hole in it resolves follow-ups wrongly. |
 | `text` | The turn as the customer saw it. For an assistant turn use the delivered `answer` from that turn's `result`. |
 | Do **not** include | The question you are asking now. If you do, we drop the duplicate rather than read it as the customer asking twice. |
-| How many | Send the whole conversation, every time, and the same text for each turn every time. We keep up to about **16,000 tokens** of it, and each turn's first **3,000 tokens** (estimated at four characters a token); anything past that is trimmed on our side. |
+| Declined turns | Leave out any turn that ended in an `error` of kind `refusal`, both the question and the answer, from every later request. Left in, it can get every later question in the chat declined too. Keep it in your own record and on the customer's screen. |
+| How many | Otherwise send the whole conversation, every time, and the same text for each turn every time. We keep up to about **16,000 tokens** of it, and each turn's first **3,000 tokens** (estimated at four characters a token); anything past that is trimmed on our side. |
 
 The whole conversation reaches the model, so it can refer back to what it said
 earlier, and something the customer stated earlier (an age, a pregnancy) still
@@ -445,7 +452,8 @@ builds a supplement program; a turn that looks up several products can take
 longer.
 
 **Errors.** Any exception yields `error` plus a handoff `delta` plus `result`,
-never a stack trace, never a bare stream end. `kind` is the exception type;
+never a stack trace, never a bare stream end. `kind` is the exception type,
+`timeout`, or one of the two kinds under "Two outcomes to handle";
 `message` is deliberately generic, because the real one can name a deployment.
 If the failure lands *after* some answer text has streamed, the handoff is
 appended to it rather than replacing it, and `result.answer` carries both — so

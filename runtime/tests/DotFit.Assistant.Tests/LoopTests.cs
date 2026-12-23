@@ -447,6 +447,27 @@ public class LoopTests
         Assert.Equal(assistant.EmptyAnswerMessage, result.AnswerText);
     }
 
+    [Theory]
+    [InlineData("content_filter", "refusal", "")]
+    [InlineData("content_filter", "refusal", "Take 5 g daily")]
+    [InlineData("length", "truncated", "Take 5 g daily")]
+    public async Task An_answer_the_model_did_not_finish_is_a_failure_not_an_answer(
+        string finish, string kind, string streamed)
+    {
+        // Neither throws: the stream closes normally, so without the finish
+        // reason half an answer is delivered and logged as a whole one.
+        var client = new ScriptedChatClient(ScriptedChatClient.Text(streamed)) { Finish = new ChatFinishReason(finish) };
+        DotFitAssistant assistant = Build(client, out _);
+
+        List<TurnEvent> events = await RunAsync(assistant, new AskRequest { Question = "q" });
+        TurnErrorEvent error = events.OfType<TurnErrorEvent>().Single();
+        TurnResult result = events.OfType<TurnResultEvent>().Single().Result;
+
+        Assert.Equal(kind, error.Kind);
+        Assert.Equal(streamed.Length == 0 ? error.HandoffText : $"{streamed}\n\n{error.HandoffText}", result.AnswerText);
+        Assert.IsType<TurnResultEvent>(events[^1]);
+    }
+
     [Fact]
     public async Task Nothing_is_withheld_when_an_answer_cites_nothing()
     {

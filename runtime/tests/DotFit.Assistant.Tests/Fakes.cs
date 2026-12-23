@@ -26,6 +26,9 @@ internal sealed class ScriptedChatClient(params IEnumerable<IList<AIContent>> tu
     /// <summary>Thrown instead of answering, when set — the failure path.</summary>
     public Exception? Throw { get; set; }
 
+    /// <summary>Reported once the script's last turn has streamed, as a deployment closes a stream.</summary>
+    public ChatFinishReason? Finish { get; set; }
+
     public static IList<AIContent> Text(string text) => [new TextContent(text)];
 
     public static IList<AIContent> Call(string callId, string name, object arguments) =>
@@ -49,6 +52,8 @@ internal sealed class ScriptedChatClient(params IEnumerable<IList<AIContent>> tu
             await Task.Yield();
             yield return new ChatResponseUpdate(ChatRole.Assistant, [content]);
         }
+        if (Finish is not null && _turns.Count == 0)
+            yield return new ChatResponseUpdate { Role = ChatRole.Assistant, FinishReason = Finish };
     }
 
     public Task<ChatResponse> GetResponseAsync(

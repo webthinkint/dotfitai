@@ -31,9 +31,10 @@ is closed; the commit message records why.
   `AZURE_OPENAI_CHAT_DEPLOYMENT` and `DOTFIT_ASSISTANT_EFFORT`, and read the whole
   smoke set at each effort against a fresh run of the current setup: the answers,
   the time to first text and the cost. Check three things in particular. It can
-  decline more biology questions than 5.5, and the loop does not read the stop
-  reason, so a declined reply would end as the empty-answer message or a cut-off
-  answer. By default it rejects a round trip whose earlier messages changed, so
+  decline more biology questions than 5.5; a declined turn is logged with
+  `error_kind` `refusal`. If the log shows many, the SDK can retry them on 5.5
+  (client-side fallback, in beta on Foundry), which means calling the beta
+  Messages interface. By default it rejects a round trip whose earlier messages changed, so
   turns with several lookups must complete. And an answer written after a lookup
   may still arrive in one burst (below).
 - **First-token latency misses the targets**: under 1.5 s with no tool call,

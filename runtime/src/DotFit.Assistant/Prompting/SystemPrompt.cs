@@ -123,4 +123,21 @@ public static class SystemPrompt
               "out to the dotFIT support team."
             : $"Something went wrong on my end and I couldn't get you an answer. Please try again, or reach " +
               $"the dotFIT support team at {supportContact}.";
+
+    /// <summary>
+    /// What the customer gets when the model declined the request. Not the
+    /// handoff's "try again": the same question is declined again. Worded to read
+    /// on its own and after a partial answer.
+    /// </summary>
+    public static string RefusalMessage(string? supportContact = DefaultSupportContact) =>
+        "I can't give you a full answer to that one. Try asking it a different way, or " + Reach(supportContact);
+
+    /// <summary>What the customer gets when the answer reached the output limit.</summary>
+    public static string TruncatedMessage(string? supportContact = DefaultSupportContact) =>
+        "That answer ran too long and was cut off before the end. Try asking for one part of it at a time, or " +
+        Reach(supportContact);
+
+    private static string Reach(string? supportContact) => supportContact is null
+        ? "reach out to the dotFIT support team."
+        : $"reach the dotFIT support team at {supportContact}.";
 }

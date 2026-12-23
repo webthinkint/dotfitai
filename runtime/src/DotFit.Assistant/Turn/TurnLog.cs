@@ -36,7 +36,7 @@ public sealed record TurnLog
     /// <summary>The model answered, with or without having searched.</summary>
     public const string OutcomeAnswered = "answered";
 
-    /// <summary>The turn threw and the customer got the templated handoff.</summary>
+    /// <summary>The turn threw, was declined or was cut short, and the customer got a templated handoff.</summary>
     public const string OutcomeError = "error";
 
     /// <summary>The client hung up before the turn finished.</summary>
@@ -51,7 +51,7 @@ public sealed record TurnLog
 
     [JsonPropertyName("outcome")] public required string Outcome { get; init; }
 
-    /// <summary>Set on <see cref="OutcomeError"/> only — the exception type, never its message.</summary>
+    /// <summary>Set on <see cref="OutcomeError"/> only — the exception type, never its message, or a kind <see cref="TurnErrorEvent"/> names.</summary>
     [JsonPropertyName("error_kind")] public string? ErrorKind { get; init; }
 
     // ---- what the model did ------------------------------------------------

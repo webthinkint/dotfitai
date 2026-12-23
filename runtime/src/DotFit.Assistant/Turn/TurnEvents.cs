@@ -143,10 +143,20 @@ public sealed record TurnDeltaEvent(string Text) : TurnEvent;
 public sealed record TurnResultEvent(TurnResult Result) : TurnEvent;
 
 /// <summary>
-/// The turn threw. <see cref="HandoffText"/> is what the customer gets, and the
+/// The turn threw, or its answer was declined or cut short. <see cref="HandoffText"/> is what the customer gets, and the
 /// loop emits it as a delta immediately after — there is no second model call
 /// to fall back on, and a failure that answers with silence is worse than one
 /// that answers with a phone number. A <see cref="TurnResultEvent"/> still follows,
 /// carrying the handoff as the answer.
 /// </summary>
-public sealed record TurnErrorEvent(string Kind, string Message, string HandoffText) : TurnEvent;
+public sealed record TurnErrorEvent(string Kind, string Message, string HandoffText) : TurnEvent
+{
+    /// <summary>
+    /// <see cref="Kind"/> when the model declined the request. The caller keys on
+    /// it: a declined exchange left in the history can get later turns declined.
+    /// </summary>
+    public const string Refusal = "refusal";
+
+    /// <summary><see cref="Kind"/> when the answer reached the output limit.</summary>
+    public const string Truncated = "truncated";
+}

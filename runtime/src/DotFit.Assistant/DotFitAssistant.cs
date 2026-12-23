@@ -166,6 +166,7 @@ public sealed class DotFitAssistant : IDotFitAssistant
         long firstDeltaMs = -1;
         bool answerStageSent = false;
         TurnErrorEvent? failure = null;
+        ChatFinishReason? finish = null;
 
         IAsyncEnumerator<AgentResponseUpdate> updates = _agent
             .RunStreamingAsync(BuildMessages(request), null, runOptions, turnCts.Token)
@@ -220,6 +221,8 @@ public sealed class DotFitAssistant : IDotFitAssistant
                     break;
 
                 AgentResponseUpdate update = updates.Current;
+                // Every round trip reports one; the last is the turn's.
+                finish = update.FinishReason ?? finish;
 
                 // Anything queued while this update was being produced — which
                 // on a synchronously-completed update the race above never got
@@ -275,6 +278,8 @@ public sealed class DotFitAssistant : IDotFitAssistant
 
         string answerText = answer.ToString().Trim();
 
+        failure ??= Unfinished(finish);
+
         if (failure is not null)
         {
             yield return failure;
@@ -326,6 +331,23 @@ public sealed class DotFitAssistant : IDotFitAssistant
 
     private TurnErrorEvent Failure(string kind, string message) =>
         new(kind, message, SystemPrompt.HandoffMessage(_supportContact));
+
+    /// <summary>
+    /// A stream that closed normally without finishing its answer. The model's
+    /// safety classifiers and the output cap both end one with no exception,
+    /// sometimes after text has streamed, so the finish reason is the only sign.
+    /// Read, not judged: what was streamed stays, as after any other failure.
+    /// </summary>
+    private TurnErrorEvent? Unfinished(ChatFinishReason? finish)
+    {
+        if (finish == ChatFinishReason.ContentFilter)
+            return new(TurnErrorEvent.Refusal, "the model declined the request",
+                SystemPrompt.RefusalMessage(_supportContact));
+        if (finish == ChatFinishReason.Length)
+            return new(TurnErrorEvent.Truncated, "the answer reached the output limit",
+                SystemPrompt.TruncatedMessage(_supportContact));
+        return null;
+    }
 
     /// <summary>
     /// History as plain turns, then the question. The bounds are ours, not the
